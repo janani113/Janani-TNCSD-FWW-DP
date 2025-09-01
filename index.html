@@ -1,0 +1,581 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Resume - M. Hemalatha</title>
+
+  <!-- Google font (optional) -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+
+      --accent:#b89aa0; /* mauve header color */
+
+      --text:#222;
+
+      --muted:#6b6b6b;
+
+      --card-bg:#fff;
+
+      --max-width:950px;
+
+      --gutter:28px;
+
+    }
+
+    /* Reset-ish */
+
+    *{box-sizing:border-box}
+
+    html,body{height:100%}
+
+    body{
+
+      margin:0;
+
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+      color:var(--text);
+
+      background: #fff;
+
+      -webkit-font-smoothing:antialiased;
+
+      -moz-osx-font-smoothing:grayscale;
+
+      padding:30px;
+
+      display:flex;
+
+      align-items:flex-start;
+
+      justify-content:center;
+
+    }
+
+    /* Container */
+
+    .resume{
+
+      width:100%;
+
+      max-width:var(--max-width);
+
+      background:var(--card-bg);
+
+      box-shadow:0 6px 24px rgba(0,0,0,0.06);
+
+      border-radius:6px;
+
+      overflow:hidden;
+
+    }
+
+    /* Header band */
+
+    .header{
+
+      background:var(--accent);
+
+      color:#111;
+
+      padding:28px 32px;
+
+      display:flex;
+
+      gap:24px;
+
+      align-items:center;
+
+    }
+
+    .photo{
+
+      flex:0 0 120px;
+
+      width:120px;
+
+      height:120px;
+
+      border-radius:18px;
+
+      overflow:hidden;
+
+      border:6px solid rgba(255,255,255,0.95);
+
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+      background: #eee;
+
+    }
+
+    .photo img{
+
+      width:100%;
+
+      height:100%;
+
+      object-fit:cover;
+
+      display:block;
+
+    }
+
+    .nameblock{
+
+      flex:1;
+
+      padding-right:8px;
+
+    }
+
+    .nameblock h1{
+
+      margin:0;
+
+      font-family: "Playfair Display", serif;
+
+      letter-spacing:0.6px;
+
+      font-size:34px;
+
+      color:#0f0f0f;
+
+    }
+
+    .nameblock p{
+
+      margin:6px 0 0;
+
+      font-weight:500;
+
+      color:#111;
+
+      opacity:0.9;
+
+      font-size:16px;
+
+    }
+
+    /* Body: two columns */
+
+    .body{
+
+      display:grid;
+
+      grid-template-columns: 1fr 1.2fr;
+
+      gap:var(--gutter);
+
+      padding:32px;
+
+      align-items:start;
+
+    }
+
+    /* Left column (sidebar) */
+
+    .sidebar{
+
+      padding-right:8px;
+
+    }
+
+    .section-title{
+
+      font-weight:700;
+
+      letter-spacing:1px;
+
+      font-size:14px;
+
+      margin-bottom:12px;
+
+    }
+
+    .profile{
+
+      font-size:15px;
+
+      line-height:1.6;
+
+      color:var(--muted);
+
+      margin-bottom:18px;
+
+    }
+
+    .contact, .list{
+
+      margin-bottom:22px;
+
+    }
+
+    .contact p, .list p{
+
+      margin:6px 0;
+
+      font-size:14px;
+
+      color:#111;
+
+    }
+
+    .small{
+
+      font-size:13px;
+
+      color:var(--muted);
+
+    }
+
+    .hobby-list, .lang-list{
+
+      display:flex;
+
+      flex-direction:column;
+
+      gap:6px;
+
+    }
+
+    /* Right column (main) */
+
+    .main{
+
+      padding-left:8px;
+
+    }
+
+    .education-item{
+
+      margin-bottom:18px;
+
+    }
+
+    .education-item h3{
+
+      margin:0 0 6px;
+
+      font-size:15px;
+
+      font-weight:700;
+
+    }
+
+    .education-item .meta{
+
+      font-size:14px;
+
+      color:var(--muted);
+
+      line-height:1.5;
+
+    }
+
+    .cert-list, .train-list{
+
+      margin:8px 0 18px;
+
+      font-size:14px;
+
+      color:var(--muted);
+
+    }
+
+    .declaration{
+
+      margin-top:10px;
+
+      font-size:14px;
+
+      color:var(--muted);
+
+    }
+
+    /* small divider lines like in sample */
+
+    .divider{
+
+      height:1px;
+
+      background:rgba(0,0,0,0.06);
+
+      margin:14px 0;
+
+    }
+
+    /* Utilities */
+
+    .bold{font-weight:700}
+
+    .muted{color:var(--muted)}
+
+    .caps{ text-transform:uppercase; letter-spacing:1px; font-size:12px; }
+
+    /* Responsive */
+
+    @media (max-width:880px){
+
+      .body{ grid-template-columns: 1fr; padding:22px; }
+
+      .header{ flex-direction:row; padding:18px; gap:16px; }
+
+      .photo{ width:96px; height:96px; border-radius:14px; }
+
+      .nameblock h1{ font-size:26px }
+
+    }
+
+    /* Print friendliness */
+
+    @media print{
+
+      body{padding:0}
+
+      .resume{box-shadow:none; border-radius:0}
+
+      a[href]:after { content: ""; } /* hide urls after links */
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <article class="resume" aria-label="Resume of M. Hemalatha">
+
+    <!-- Header -->
+
+    <header class="header" role="banner">
+
+      <div class="photo" aria-hidden="true">
+
+        <!-- Replace src with your photo file (square/cropped) -->
+
+        <img src="https://via.placeholder.com/400x400.png?text=Photo" alt="Photo of M. Hemalatha">
+
+      </div>
+
+      <div class="nameblock">
+
+        <h1>M. HEMALATHA</h1>
+
+        <p>Student</p>
+
+      </div>
+
+    </header>
+
+    <!-- Body -->
+
+    <div class="body">
+
+      <!-- Left column -->
+
+      <aside class="sidebar" aria-label="Sidebar">
+
+        <section class="profile-section" aria-labelledby="profile-heading">
+
+          <div class="section-title caps" id="profile-heading">Profile</div>
+
+          <div class="profile">
+
+            Computer science student. I consider myself a responsible and orderly person. I am looking forward to my first work experience.
+
+          </div>
+
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <section class="contact" aria-labelledby="contact-heading">
+
+          <div class="section-title caps" id="contact-heading">Contact Me</div>
+
+          <p class="small">Phone</p>
+
+          <p>8778933235</p>
+
+          <p class="small" style="margin-top:8px">Email</p>
+
+          <p>hemamurugan260@gmail.com</p>
+
+          <p class="small" style="margin-top:8px">Address</p>
+
+          <p>8/66A Mahavishnu nagar, Angeripalayam, Tirupur 641-603</p>
+
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <section class="languages" aria-labelledby="lang-heading">
+
+          <div class="section-title caps" id="lang-heading">Language</div>
+
+          <div class="lang-list">
+
+            <p>Tamil</p>
+
+            <p>English</p>
+
+            <p>Telugu</p>
+
+          </div>
+
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <section class="hobbies" aria-labelledby="hob-heading">
+
+          <div class="section-title caps" id="hob-heading">Hobbies</div>
+
+          <div class="hobby-list small">
+
+            <p>Travelling Hills Station</p>
+
+            <p>Listening music</p>
+
+            <p>Dancing</p>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+      <!-- Right column -->
+
+      <main class="main" aria-label="Main content">
+
+        <section class="education" aria-labelledby="edu-heading">
+
+          <div class="section-title caps" id="edu-heading">Education</div>
+
+          <div class="education-item">
+
+            <h3>Bachelor of Science (Computer Science)</h3>
+
+            <div class="meta">
+
+              AVP College of Arts and Science (2022-2025) — 81% (up to 3rd semester)
+
+            </div>
+
+          </div>
+
+          <div class="education-item">
+
+            <h3>HSLC</h3>
+
+            <div class="meta">
+
+              VK Government Higher Secondary School, Tirupur (2021-2022) — 76%
+
+            </div>
+
+          </div>
+
+          <div class="education-item">
+
+            <h3>SSLC</h3>
+
+            <div class="meta">
+
+              VK Government Higher Secondary School, Tirupur (2019-2020) — 74%
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <section class="certificates" aria-labelledby="cert-heading">
+
+          <div class="section-title caps" id="cert-heading">Certificate</div>
+
+          <div class="cert-list">
+
+            <p>Graphics and Animation (CSGAD)</p>
+
+            <p>Interpersonal skills - Infosys Springboard</p>
+
+            <p>Typewriting (English)</p>
+
+          </div>
+
+        </section>
+
+        <section class="training" aria-labelledby="train-heading">
+
+          <div class="section-title caps" id="train-heading">Professional Training</div>
+
+          <div class="train-list">
+
+            <p>C, Java</p>
+
+            <p>Basic computer knowledge</p>
+
+          </div>
+
+        </section>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <section class="declaration" aria-labelledby="dec-heading">
+
+          <div class="section-title caps" id="dec-heading">Declaration</div>
+
+          <p class="declaration">
+
+            I hereby confirm that all the facts stated above are accurate to the best of my belief.
+
+          </p>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </article>
+
+  <!-- Optional lightweight JS: replace image by upload and download as PDF (simple functions) -->
+
+  <script>
+
+    // Example small helper: change photo by clicking the photo area
+
+    (function(){
+
+      const photo = document.querySelector('.photo img');
+
+      photo.addEventListener('click', () => {
+
+        const url = prompt("Paste image URL to replace photo (or cancel):");
+
+        if(url) photo.src = url;
+
+      });
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
